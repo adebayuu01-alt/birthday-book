@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boyfriend Studio 🌸 Birthday Book Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Shantell+Sans:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/studio.css?v=20261129-3">
+</head>
+<body>
+  <!-- PIN Protection Modal (if PIN set) -->
+  <div id="pinOverlay" class="pin-overlay hidden">
+    <div class="pin-card">
+      <div class="pin-badge">🔐 Akses Khusus Pembuat</div>
+      <h2>Boyfriend Studio</h2>
+      <p>Masukkan 4-digit PIN rahasia Anda untuk membuka halaman editor.</p>
+      <div class="pin-input-group">
+        <input type="password" id="pinInput" maxlength="6" placeholder="PIN (Default: 1234)" autofocus>
+        <button id="btnVerifyPin" class="btn-primary">Buka Studio</button>
+      </div>
+      <div id="pinError" class="pin-error hidden">PIN tidak sesuai. Coba lagi ya!</div>
+    </div>
+  </div>
+
+  <div class="studio-wrapper">
+    <!-- Top Navigation Bar -->
+    <header class="studio-header">
+      <div class="header-left">
+        <div class="brand-badge">
+          <span class="icon">🌸</span>
+          <span class="brand-title">Boyfriend Studio</span>
+          <span class="version-tag">PRO BUILDER</span>
+        </div>
+        <div class="sync-status" id="syncStatus">
+          <span class="pulse-dot"></span>
+          <span class="status-text">Live Preview Aktif</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="device-switch">
+          <button class="device-btn active" id="btnDeviceMobile" data-device="mobile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            Tampilan HP (390px)
+          </button>
+          <button class="device-btn" id="btnDeviceDesktop" data-device="desktop">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Tampilan Desktop
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <a href="/" target="_blank" class="btn-outline" title="Buka buku pacar di tab baru">
+          <span>🎁 Buka Buku Pacar</span>
+        </a>
+        <button id="btnSaveAll" class="btn-save">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Simpan Data
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Split View (Left Form, Right Preview) -->
+    <main class="studio-main">
+      <!-- LEFT PANE: Form Sections -->
+      <section class="studio-form-pane">
+        <div class="form-scroll-container">
+          
+          <div class="pane-intro">
+            <h3>Pengaturan Buku Ulang Tahun 💖</h3>
+            <p>Setiap perubahan yang Anda ketik atau upload di sini akan langsung ter-update secara otomatis di preview sisi kanan.</p>
+          </div>
+
+          <!-- SECTION 1: COVER & UMUM -->
+          <div class="accordion-card open" id="secGeneral">
+            <div class="accordion-header">
+              <div class="header-info">
+                <span class="acc-num">01</span>
+                <div>
+                  <h4>Cover Depan & Lagu</h4>
+                  <p>Nama pacar, foto bayi cover, dan musik latar</p>
+                </div>
+              </div>
+              <span class="acc-arrow">▼</span>
+            </div>
+            <div class="accordion-body">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="gfName">Nama Lengkap Pacar</label>
+                  <input type="text" id="gfName" placeholder="Contoh: Alyssa">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="gfNickname">Panggilan Sayang</label>
+                  <input type="text" id="gfNickname" placeholder="Contoh: Cantikku / My Love">
+                </div>
+              </div>
+
+              <!-- Cover Photo Uploader -->
+              <div class="form-group">
+                <label>Foto Bayi / Kecil (Muncul di intipan pita & slide 1)</label>
+                <div class="image-uploader-card">
+                  <img id="coverPhotoPreview" src="/assets/photos/childhood-placeholder.png" alt="Foto Cover">
+                  <div class="uploader-details">
+                    <p class="uploader-help">Format: JPG, JPEG, PNG, atau WebP (Maks. 25MB). Foto ini akan dipotong bulat/oval.</p>
+                    <button type="button" class="btn-upload-label" id="btnTriggerCoverPhoto" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                      📁 Ganti Foto Cover
+                    </button>
+                    <input type="file" id="coverPhotoInput" accept="image/jpeg,image/png,image/webp,image/jpg,.jpg,.jpeg,.png,.webp" class="file-input-hidden">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Audio / BGM Settings -->
+              <div class="form-group">
+                <label for="musicTitle">Judul Lagu / Musik</label>
+                <input type="text" id="musicTitle" placeholder="Judul lagu yang diputar">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label>Upload File Lagu (.mp3)</label>
+                  <button type="button" class="btn-upload-label secondary" id="btnTriggerMusic" style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                    🎵 Unggah MP3 Baru
+                  </button>
+                  <input type="file" id="musicFileInput" accept="audio/mp3,audio/*" class="file-input-hidden">
+                  <small id="currentMusicLabel" class="help-text">Default: bgm.mp3</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="initialVolume">Default Volume Lagu (<span id="volValue">20%</span>)</label>
+                  <input type="range" id="initialVolume" min="0" max="1" step="0.05" value="0.2">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: SLIDE 1 (USIA & KALENDER) -->
+          <div class="accordion-card" id="secSlide1">
+            <div class="accordion-header">
+              <div class="header-info">
+                <span class="acc-num">02</span>
+                <div>
+                  <h4>Slide 1 — Umur & Kalender</h4>
+                  <p>Angka umur besar dan lingkaran tanggal ulang tahun</p>
+                </div>
+              </div>
+              <span class="acc-arrow">▼</span>
+            </div>
+            <div class="accordion-body">
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="ageInput">Usia yang Dirayakan</label>
+                  <input type="number" id="ageInput" min="1" max="100" placeholder="20">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="birthdateInput">Tanggal Ulang Tahun</label>
+                  <input type="date" id="birthdateInput">
+                </div>
+              </div>
+              <small class="help-text">💡 Kalender di Slide 1 akan digenerate otomatis menyesuaikan bulan, tahun, dan hari lahirnya secara presisi!</small>
+            </div>
+          </div>
+
+          <!-- SECTION 3: SLIDE 2 (AMPLOP SURAT CINTA & ALBUM POLAROID) -->
+          <div class="accordion-card" id="secSlide2">
+            <div class="accordion-header">
+              <div class="header-info">
+                <span class="acc-num">03</span>
+                <div>
+                  <h4>Slide 2 — Amplop Surat Cinta & Album Polaroid</h4>
+                  <p>Surat cinta romantis dengan perangko mini dan tumpukan polaroid kenangan</p>
+                </div>
+              </div>
+              <span class="acc-arrow">▼</span>
+            </div>
+            <div class="accordion-body">
+              <!-- Sub-bagian 1: Surat Cinta -->
+              <div style="font-weight: 700; font-size: 0.85rem; color: #db2777; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                <span>💌</span> Pengaturan Surat Cinta
+              </div>
+
+              <!-- To / From Row -->
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="letterTo">Penerima Surat (To:)</label>
+                  <input type="text" id="letterTo" placeholder="Contoh: Alyssa atau Cantikku">
+                  <small class="help-text">Nama di header amplop surat bagian To:</small>
+                </div>
+                <div class="form-group flex-1">
+                  <label for="letterSender">Pengirim Surat (From:)</label>
+                  <input type="text" id="letterSender" placeholder="Contoh: Pacarmu Tersayang">
+                  <small class="help-text">Nama di header amplop surat bagian From:</small>
+                </div>
+              </div>
+
+              <!-- Sapaan Pembuka Surat (Salutation) -->
+              <div class="form-group">
+                <label for="letterSalutation">Sapaan Pembuka / Judul Surat</label>
+                <input type="text" id="letterSalutation" placeholder="Contoh: My Love, Alyssa ♡">
+                <small class="help-text">Kalimat pembuka tebal di bagian atas isi surat</small>
+              </div>
+
+              <!-- Isi Surat -->
+              <div class="form-group">
+                <label for="letterContent">Isi Surat / Pesan Romantis</label>
+                <textarea id="letterContent" rows="6" placeholder="Tuliskan ucapan penuh cinta dan harapan terbaikmu untuknya..."></textarea>
+                <div class="char-count"><span id="letterCharCount">0</span> karakter</div>
+              </div>
+
+              <!-- Salam Penutup & Tanda Tangan -->
+              <div class="form-row">
+                <div class="form-group flex-1">
+                  <label for="letterClosing">Salam Penutup</label>
+                  <input type="text" id="letterClosing" placeholder="Contoh: Peluk hangat & penuh cinta,">
+                </div>
+                <div class="form-group flex-1">
+                  <label for="letterSign">Tanda Tangan Pengirim</label>
+                  <input type="text" id="letterSign" placeholder="Contoh: —your boy, Pacarmu Tersayang">
+                </div>
+              </div>
+
+              <!-- Foto Perangko Mini Surat (Pojok Kanan Atas Kartu Ucapan) -->
+              <div class="form-group">
+                <label>Foto Perangko Mini Surat (Pojok Kanan Atas)</label>
+                <div class="stamp-photo-field" style="display:flex; align-items:center; gap:14px; background:#fff7fa; border:1.5px dashed #f4a4c0; padding:10px 14px; border-radius:12px;">
+                  <div style="position:relative; width:48px; height:58px; border:2px dashed #ec4899; border-radius:6px; padding:3px; background:#ffffff; box-shadow:0 3px 8px rgba(236,72,153,0.15); flex-shrink:0;">
+                    <img id="stampPhotoPreview" src="/assets/photos/couple-2.png" alt="Perangko Preview" style="width:100%; height:100%; object-fit:cover; border-radius:3px;">
+                  </div>
+                  <div style="flex:1;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#831843;">Perangko Foto Romantis</div>
+                    <div style="font-size:0.72rem; color:#64748b; margin-bottom:6px;">Foto mini perangko di pojok kanan atas lembar kartu ucapan surat cinta. (JPG/PNG/WebP)</div>
+                    <button type="button" class="btn-upload-label secondary" id="btnTriggerStampPhoto" style="padding: 4px 12px; font-size: 0.76rem; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                      📷 Ganti Foto Perangko
+                    </button>
+                    <input type="file" id="stampPhotoInput" accept="image/jpeg,image/png,image/webp,image/jpg,.jpg,.jpeg,.png,.webp" class="file-input-hidden">
+                  </div>
+                </div>
+              </div>
+
+              <div style="height: 1px; background: #f1f5f9; margin: 18px 0 14px 0;"></div>
+
+              <!-- Sub-bagian 2: Galeri Foto Polaroid 3D -->
+              <div class="form-group">
+                <div class="sub-header-bar">
+                  <div>
+                    <label style="font-weight: 700; color: #db2777;">📸 Galeri Foto Polaroid Kenangan (Album 3D)</label>
+                    <div style="font-size: 0.73rem; color: #64748b; margin-top: 2px;">
+                      Foto ke-1 tampil di amplop polaroid depan, dan seluruh foto tersusun dalam 3D polaroid stack! (Format: JPG, PNG, WebP)
+                    </div>
+                  </div>
+                  <button type="button" id="btnAddCouplePhoto" class="btn-pill-add">+ Tambah Foto</button>
+                </div>
+                <div id="couplePhotosContainer" class="couple-photo-list">
+                  <!-- Generated dynamically via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Save Actions -->
+          <div class="bottom-action-bar">
+            <button id="btnSaveBottom" class="btn-save-bottom">
+              💾 Simpan Semua Perubahan
+            </button>
+            <div id="saveFeedback" class="save-feedback hidden">✅ Data berhasil disimpan secara permanen!</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: Real-Time Live Preview -->
+      <section class="studio-preview-pane">
+        <div class="preview-header-bar">
+          <div class="preview-indicator">
+            <span class="pulse-indicator"></span>
+            <span class="title">LIVE PREVIEW</span>
+            <span class="sub" id="previewDeviceLabel">Mode HP (390 × 844 px)</span>
+          </div>
+          <div class="preview-slide-tabs" id="previewSlideTabs" style="display:flex; gap:4px; align-items:center;">
+            <button type="button" class="preview-tab-btn" data-slide="-1" title="Lihat Sampul Buku">📖 Sampul</button>
+            <button type="button" class="preview-tab-btn" data-slide="0" title="Slide 1: Usia & Kalender">🎂 S1: Usia</button>
+            <button type="button" class="preview-tab-btn active" data-slide="1" data-env="true" title="Slide 2: Amplop & Surat">💌 S2: Surat</button>
+          </div>
+          <button id="btnReloadPreview" class="btn-icon" title="Segarkan Preview">
+            🔄
+          </button>
+        </div>
+
+        <div class="preview-viewport-container">
+          <div class="device-frame device-mobile" id="deviceFrame">
+            <div class="device-notch"></div>
+            <div class="iframe-container">
+              <iframe id="previewIframe" src="/?preview=true" title="Birthday Book Live Preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== CROPPER MODAL ==================== -->
+  <div id="cropperModal" class="cropper-modal-overlay hidden">
+    <div class="cropper-card">
+      <div class="cropper-header">
+        <div class="cropper-title-wrap">
+          <span class="cropper-badge" id="cropShapeBadge">✂️ Potong Presisi</span>
+          <h3 id="cropperTitle">Sesuaikan & Potong Foto</h3>
+        </div>
+        <button type="button" class="btn-close-cropper" id="btnCloseCropper" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="cropper-body">
+        <!-- Viewport Canvas & Mask Layer -->
+        <div class="crop-viewport" id="cropViewport">
+          <canvas id="cropCanvas"></canvas>
+          <div class="crop-mask-overlay shape-oval" id="cropMaskOverlay">
+            <div class="crop-cutout-window" id="cropCutoutWindow"></div>
+          </div>
+          <div class="crop-hint">💡 Geser (drag) foto untuk atur posisi, dan scroll/geser slider untuk zoom</div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="cropper-controls">
+          <div class="control-row">
+            <span class="ctrl-icon">🔍</span>
+            <span class="ctrl-label">Zoom</span>
+            <input type="range" id="cropZoomRange" min="0.4" max="3" step="0.02" value="1" class="crop-slider">
+            <span id="cropZoomLabel" class="zoom-num">100%</span>
+          </div>
+
+          <div class="control-actions-row">
+            <div class="shape-toggle-group">
+              <span class="ctrl-label">Bentuk Target:</span>
+              <button type="button" class="btn-shape-toggle active" id="btnShapeOval" data-shape="oval">
+                🥚 Oval / Bulat
+              </button>
+              <button type="button" class="btn-shape-toggle" id="btnShapeSquare" data-shape="square">
+                🖼️ Kotak Polaroid
+              </button>
+            </div>
+
+            <div class="transform-btns">
+              <button type="button" class="btn-ctrl-action" id="btnRotateLeft" title="Putar 90° Kiri">↺ -90°</button>
+              <button type="button" class="btn-ctrl-action" id="btnRotateRight" title="Putar 90° Kanan">↻ +90°</button>
+              <button type="button" class="btn-ctrl-action" id="btnResetCrop" title="Reset Posisi">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cropper-footer">
+        <button type="button" class="btn-cancel-crop" id="btnCancelCrop">Batal</button>
+        <button type="button" class="btn-cancel-crop" id="btnUseOriginalPhoto" style="border-color:#cbd5e1; color:#475569;" title="Langsung gunakan foto tanpa dipotong">
+          ⚡ Gunakan Foto Asli
+        </button>
+        <button type="button" class="btn-apply-crop" id="btnApplyCrop">
+          <span>✨ Terapkan & Potong Presisi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/studio.js?v=20261223-1"></script>
+</body>
+</html>

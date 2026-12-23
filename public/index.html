@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#ffe8f0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  <title>Happy Birthday My Love 🌸🎀</title>
+
+  <!-- Google Fonts for Coquette Scrapbook, Ransom Cutouts, Handwritten Calendar & Luxury Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fredoka:wght@500;600;700&family=Gaegu:wght@700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="/css/book.css?v=20261223-6" />
+</head>
+<body>
+  <!-- SVG ClipPaths & Masks for Gatefold Heart Cutout -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Left door mask: white = visible glitter paper, black = right half of left door has left-half of center heart cut out -->
+      <mask id="left-door-heart-mask" maskContentUnits="objectBoundingBox">
+        <rect x="0" y="0" width="1" height="1" fill="white" />
+        <!-- Left half of a plump heart centered at x=1.0 (the center seam between doors), y=0.50 -->
+        <path
+          d="M 1.02,0.38
+             C 0.94,0.29 0.72,0.28 0.62,0.36
+             C 0.50,0.45 0.58,0.57 1.02,0.68 Z"
+          fill="black"
+        />
+      </mask>
+      <!-- Right door mask: mirror image cutting out right half of center heart at x=0.0 -->
+      <mask id="right-door-heart-mask" maskContentUnits="objectBoundingBox">
+        <rect x="0" y="0" width="1" height="1" fill="white" />
+        <path
+          d="M -0.02,0.38
+             C 0.06,0.29 0.28,0.28 0.38,0.36
+             C 0.50,0.45 0.42,0.57 -0.02,0.68 Z"
+          fill="black"
+        />
+      </mask>
+    </defs>
+  </svg>
+
+  <!-- Falling Soft Pink & White Lily Petals + Sparkles Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Background Floral Corner Accents -->
+  <div class="ambient-decor" aria-hidden="true">
+    <img src="assets/stickers/lily-corner.png" alt="" class="ambient-lily ambient-tl" />
+    <img src="assets/stickers/lily-corner.png" alt="" class="ambient-lily ambient-br" />
+    <img src="assets/stickers/butterflies.png" alt="" class="ambient-butterfly ambient-tr" />
+    <img src="assets/stickers/lily-bloom.png" alt="" class="ambient-lily ambient-bl" />
+  </div>
+
+  <!-- Mobile-First Portrait Phone Shell (100% full screen on HP, sleek centered HP view on desktop) -->
+  <div class="phone-shell">
+    <!-- Floating Music & Adjustable Volume Control (Default 20%, adjustable 0-100%) -->
+    <div id="music-control-wrap" class="music-control-wrap is-hidden">
+      <button id="btn-music-panel" class="pill-btn pill-music floating-music-pill" type="button" aria-expanded="false" title="Atur musik & volume lagu">
+        <span id="music-icon">🎵</span>
+        <span id="music-vol-badge">20%</span>
+      </button>
+
+      <div id="music-popover" class="music-popover is-hidden" role="region" aria-label="Pengaturan volume lagu">
+        <div class="mp-top-row">
+          <button id="btn-music-toggle" class="mp-play-btn" type="button" aria-pressed="true" title="Putar / Jeda">
+            <span id="mp-play-icon">⏸</span>
+          </button>
+          <span class="mp-title">Volume Lagu 🌸</span>
+          <strong id="mp-vol-label" class="mp-vol-num">20%</strong>
+        </div>
+        <div class="mp-slider-row">
+          <button id="btn-vol-down" class="mp-step-btn" type="button" aria-label="Kecilkan volume">−</button>
+          <input id="input-music-volume" class="mp-range" type="range" min="0" max="100" step="5" value="20" aria-label="Slider volume lagu" />
+          <button id="btn-vol-up" class="mp-step-btn" type="button" aria-label="Besarkan volume">+</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="app-stage">
+    <!-- =====================================================================
+         OPENING SCENE: 3D GATEFOLD GLITTER BOOK WITH SATIN PINK RIBBON BOW
+         ===================================================================== -->
+    <section id="cover-stage" class="cover-stage" aria-label="Sampul buku ulang tahun">
+      <!-- Floating Surrounding Lily Ornaments around Closed Book -->
+      <div class="cover-halo-ornaments" aria-hidden="true">
+        <img src="assets/stickers/lily-cluster.png" alt="" class="sticker halo-lily-left" />
+        <img src="assets/stickers/lily-stems.png" alt="" class="sticker halo-lily-right" />
+        <img src="assets/stickers/butterflies.png" alt="" class="sticker halo-butterfly-top" />
+      </div>
+
+      <div id="gatefold-book" class="gatefold-book">
+        <!-- INSIDE PEEK WINDOW (Visible through heart cutout before opening, and zooms smoothly when doors open) -->
+        <div class="book-inner-peek">
+          <div class="peek-lily-bg" aria-hidden="true">
+            <img src="assets/stickers/lily-bloom.png" alt="" class="peek-mini-lily l1" />
+            <img src="assets/stickers/lily-bloom.png" alt="" class="peek-mini-lily l2" />
+          </div>
+
+          <div class="peek-photo-card">
+            <img id="cover-peek-photo" src="assets/photos/childhood-placeholder.png" alt="Birthday Girl" />
+          </div>
+          <p id="cover-peek-quote" class="peek-script-quote">when i love the prettiest girl ♡</p>
+        </div>
+
+        <!-- LEFT GATEFOLD GLITTER DOOR -->
+        <div class="gate-door left-door">
+          <div class="door-glitter-surface left-mask">
+            <!-- Cute PinkLily Sticker on top-left edge -->
+            <img src="assets/stickers/lily-bloom.png" alt="" class="sticker door-sticker door-lily-tl" />
+
+            <!-- Pearl Pink Balloon Left of Heart -->
+            <div class="pearl-balloon balloon-left" aria-hidden="true">
+              <span class="balloon-shine"></span>
+            </div>
+
+            <!-- Soft Pink Lily Cluster Bottom-Left -->
+            <img src="assets/stickers/lily-cluster.png" alt="" class="sticker door-sticker door-lily-bl" />
+          </div>
+          <!-- Inner side of left door when swinging open -->
+          <div class="door-backside">
+            <img src="assets/stickers/lily-stems.png" alt="" class="sticker inner-door-lily" />
+          </div>
+        </div>
+
+        <!-- RIGHT GATEFOLD GLITTER DOOR -->
+        <div class="gate-door right-door">
+          <div class="door-glitter-surface right-mask">
+            <!-- Disco Ball Top-Right (Reference Image 1!) -->
+            <div class="disco-ball" aria-hidden="true">
+              <div class="disco-grid"></div>
+              <div class="disco-glint"></div>
+            </div>
+
+            <!-- Pearl Pink Balloons Right of Heart -->
+            <div class="pearl-balloon balloon-right" aria-hidden="true">
+              <span class="balloon-shine"></span>
+            </div>
+            <div class="pearl-balloon balloon-right-sm" aria-hidden="true">
+              <span class="balloon-shine"></span>
+            </div>
+
+            <!-- Cute Cupcake & Party-Hat Cat Bottom-Right (Reference Image 1!) -->
+            <img src="assets/stickers/cupcake.png" alt="" class="sticker door-sticker door-cupcake" />
+            <img src="assets/stickers/party-cat.png" alt="" class="sticker door-sticker door-cat" />
+          </div>
+          <!-- Inner side of right door when swinging open -->
+          <div class="door-backside">
+            <img src="assets/stickers/butterflies.png" alt="" class="sticker inner-door-lily" />
+          </div>
+        </div>
+
+        <!-- CENTER SATIN PINK RIBBON & BOW TRIGGER -->
+        <button id="ribbon-trigger" class="ribbon-assembly" type="button" aria-label="Buka pita buku ulang tahun">
+          <span class="ribbon-band band-left"></span>
+          <span class="ribbon-band band-right"></span>
+          <span class="ribbon-bow-wrap">
+            <img src="assets/stickers/satin-bow.png" alt="Pita Satin Pink" class="ribbon-bow-img" />
+            <span class="bow-sparkle s1">✦</span>
+            <span class="bow-sparkle s2">✧</span>
+            <span class="bow-sparkle s3">♡</span>
+          </span>
+        </button>
+      </div>
+
+      <p id="cover-hint" class="cover-hint-pill">
+        <span class="pulse-dot"></span>
+        <span id="cover-hint-text">Klik pita satin untuk membuka buku ✨</span>
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         SLIDES STAGE (Appears after opening the gatefold book!)
+         ===================================================================== -->
+    <section id="slides-stage" class="slides-stage is-hidden" aria-live="polite">
+      <div class="slides-viewport">
+
+        <!-- -----------------------------------------------------------------
+             SLIDE 1: OPEN BOOK SPREAD — BIG AGE + CUTOUT PHOTO + CALENDAR
+             ----------------------------------------------------------------- -->
+        <article class="story-slide is-active" data-slide-index="0">
+          <div class="open-book-spread">
+            <!-- Corner Lily & Coquette Stickers -->
+            <img src="assets/stickers/lily-cluster.png" alt="" class="sticker book-corner-tl" />
+            <img src="assets/stickers/lily-bloom.png" alt="" class="sticker book-corner-tr" />
+            <img src="assets/stickers/lily-stems.png" alt="" class="sticker book-corner-bl" />
+            <img src="assets/stickers/lily-corner.png" alt="" class="sticker book-corner-br" />
+
+            <!-- Stacked Ombre Pink Hearts Sticker (Reference Image 3!) -->
+            <div class="heart-stack-sticker book-hearts-right" aria-hidden="true">
+              <span class="hs-heart h1">♥</span>
+              <span class="hs-heart h2">♥</span>
+              <span class="hs-heart h3">♥</span>
+              <span class="hs-heart h4">♥</span>
+            </div>
+
+            <!-- Book Center Spine Crease -->
+            <div class="book-spine" aria-hidden="true"></div>
+
+            <!-- LEFT PAGE: Giant Age + Small Cutout Photo with Party Hat + Birth Date -->
+            <div class="book-page page-left">
+              <div class="page-top-tag">
+                <span>✿</span> <span id="age-sticky-badge">Happy Sweet Birthday!</span> <span>✿</span>
+              </div>
+
+              <div class="giant-age-composition">
+                <span id="age-digit-left" class="giant-digit digit-left">2</span>
+
+                <div class="age-cutout-photo-wrap">
+                  <!-- Cute Striped Pink-Gold Birthday Party Hat SVG perched on the photo! -->
+                  <svg class="cutout-party-hat" viewBox="0 0 120 115" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff9ebb" />
+                        <stop offset="50%" stop-color="#ffd6e5" />
+                        <stop offset="100%" stop-color="#f4729b" />
+                      </linearGradient>
+                    </defs>
+                    <!-- White sticker outline -->
+                    <path d="M60 12 L102 98 Q60 112 18 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+                    <!-- Hat cone -->
+                    <path d="M60 16 L98 95 Q60 108 22 95 Z" fill="url(#hatGrad)" />
+                    <!-- Cute diagonal stripes -->
+                    <path d="M49 39 L74 46 L79 57 L43 49 Z" fill="#fff9fb" opacity="0.88" />
+                    <path d="M38 62 L85 72 L90 83 L32 73 Z" fill="#fff9fb" opacity="0.88" />
+                    <!-- Fluffy Pompom on top -->
+                    <circle cx="60" cy="15" r="12" fill="#ffffff" />
+                    <circle cx="60" cy="15" r="9.5" fill="#ff85ad" />
+                    <!-- Ruffle trim at base -->
+                    <path d="M20 95 Q30 88 40 96 Q50 89 60 97 Q70 89 80 96 Q90 88 100 95" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+                  </svg>
+
+                  <div class="cutout-photo-frame">
+                    <img id="age-small-photo" src="assets/photos/childhood-placeholder.png" alt="Foto kecil ulang tahun" />
+                  </div>
+                </div>
+
+                <span class="giant-digit-right-wrap">
+                  <span id="age-digit-right" class="giant-digit digit-right">0</span>
+                  <sup id="age-suffix" class="giant-age-suffix">th</sup>
+                </span>
+              </div>
+
+              <div class="birthdate-footer">
+                <p id="birth-date-display" class="birth-date-code">24 · 03 · 2006</p>
+                <p id="age-left-caption" class="page-hand-note">Our sweetest soul was born on this day ♡</p>
+              </div>
+            </div>
+
+            <!-- RIGHT PAGE: Pastel Striped Scrapbook Paper + Hand-Drawn Calendar -->
+            <div class="book-page page-right striped-pastel-page">
+              <div class="calendar-note-card">
+                <span class="washi-tape tape-top-center" aria-hidden="true"></span>
+                <img src="assets/stickers/lily-bloom.png" alt="" class="sticker cal-mini-lily" />
+
+                <h2 id="calendar-month-title" class="calendar-month-title">MARCH</h2>
+                <div class="calendar-weekdays" aria-hidden="true">
+                  <span>S</span><span>M</span><span>T</span><span>W</span><span>Th</span><span>F</span><span>S</span>
+                </div>
+                <div id="calendar-days-grid" class="calendar-days-grid">
+                  <!-- Auto-populated by JS from config.calendarYearMonthDay -->
+                </div>
+
+                <p id="calendar-bottom-note" class="calendar-bottom-note">
+                  The day the world became softer &amp; brighter 🌸
+                </p>
+              </div>
+
+              <img src="assets/stickers/butterflies.png" alt="" class="sticker page-right-butterfly" />
+            </div>
+          </div>
+        </article>
+
+        <!-- -----------------------------------------------------------------
+             SLIDE 2: AUTHENTIC PINK STRIPED ENVELOPE (CLOSED -> OPEN) & 2 CARDS
+             ----------------------------------------------------------------- -->
+        <article class="story-slide" data-slide-index="1">
+          <div class="slide2-interactive-stage envelope-state-closed" id="slide2-envelope-stage">
+            
+            <!-- ENVELOPE SHOWCASE WRAPPER -->
+            <div class="striped-envelope-box" id="striped-envelope-box">
+
+              <!-- ==============================================================
+                   LAYER 1: CLOSED ENVELOPE (User Asset: media_1795926627935_054781c2.png)
+                   ============================================================== -->
+              <div class="env-layer-closed" id="env-layer-closed" title="Klik amplop untuk membuka surat cinta 💌">
+                <img src="assets/envelope/envelope-closed.png" alt="Amplop Pink Tertutup" class="env-img-closed" />
+                <div class="env-flower-seal-pulse" aria-hidden="true"></div>
+              </div>
+
+              <!-- ==============================================================
+                   LAYER 2: OPEN ENVELOPE (User Asset: media_1795926618669_ec35df48.jpg)
+                   ============================================================== -->
+              <div class="env-layer-open is-hidden" id="env-layer-open">
+                <!-- Back Shell & Interior with Cherry Blossom Petals -->
+                <img src="assets/envelope/envelope-open-back.png" alt="Amplop Terbuka" class="env-img-open-back" />
+
+                <!-- ============================================================
+                     THE 2 CARDS (Slide UP from inside the pocket & Fan Out)
+                     ============================================================ -->
+                <div class="env-cards-deck" id="env-cards-deck">
+
+                  <!-- CARD 1: PURE POLAROID PHOTO (Left Card, tilted -6.5deg) -->
+                  <div class="v-card v-polaroid-envelope-card" id="v-card-photo" title="Klik untuk membuka album foto polaroid 📸">
+                    <span class="polaroid-washi-tape" aria-hidden="true"></span>
+                    <div class="polaroid-frame-photo">
+                      <img id="v-couple-photo-main" src="assets/photos/couple-1.png" alt="Foto Kenangan Bersama" />
+                    </div>
+                    <div class="polaroid-frame-chin">
+                      <p class="polaroid-frame-caption" id="v-photo-caption">Bunga lily &amp; senyum favoritku 🌸</p>
+                      <p class="polaroid-frame-sub" id="v-photo-sub">Our Sweetest Date ♡</p>
+                    </div>
+                  </div>
+
+                  <!-- CARD 2: SURAT UCAPAN ULANG TAHUN (Right Card, tilted +6.5deg) -->
+                  <div class="v-card v-letter-card" id="v-card-letter" title="Klik untuk membaca surat lengkap 💌">
+                    <div class="v-card-doodle-border" aria-hidden="true"></div>
+
+                    <div class="v-card-inner">
+                      <!-- Top row: To / From & Mini Stamp -->
+                      <div class="v-letter-top-row">
+                        <div class="v-letter-meta">
+                          <div class="v-meta-item">
+                            <span class="v-meta-lbl">To:</span>
+                            <span class="v-meta-val" id="ll-to-name">Alyssa</span>
+                          </div>
+                          <div class="v-meta-item">
+                            <span class="v-meta-lbl">From:</span>
+                            <span class="v-meta-val" id="ll-from-name">Pacarmu</span>
+                          </div>
+                        </div>
+
+                        <!-- Mini Postage Stamp -->
+                        <div class="v-mini-stamp">
+                          <div class="v-stamp-perforation">
+                            <img id="ll-stamp-img-1" src="assets/photos/couple-2.png" alt="Mini Stamp" />
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Salutation -->
+                      <h3 class="v-letter-salutation" id="ll-salutation-text">My Love, Alyssa ♡</h3>
+
+                      <!-- Message Body Paragraphs -->
+                      <div class="v-letter-body" id="wish-paragraphs">
+                        <!-- Populated dynamically -->
+                      </div>
+
+                      <!-- Signoff & Postmark Seal -->
+                      <div class="v-letter-bottom-row">
+                        <div class="v-sign-block">
+                          <span id="wish-closing" class="v-closing-text">Peluk hangat &amp; penuh cinta,</span>
+                          <strong id="wish-sender" class="v-sender-text">—your boy, Pacarmu Tersayang</strong>
+                        </div>
+
+                        <div class="v-card-love-seal" aria-hidden="true" title="Made with love">
+                          <svg class="love-seal-svg" viewBox="0 0 36 36" width="30" height="30" fill="none">
+                            <circle cx="18" cy="18" r="16.5" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="3.5 2" fill="#fff5f8" />
+                            <path d="M18 25.5s-7.5-4.6-7.5-9.2c0-2.5 1.9-4.3 4.2-4.3 1.8 0 3.1 1.1 3.3 1.9.2-.8 1.5-1.9 3.3-1.9 2.3 0 4.2 1.8 4.2 4.3 0 4.6-7.5 9.2-7.5 9.2z" fill="#ec4899" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div> <!-- End of env-cards-deck -->
+
+                <!-- Front Pocket Layer (Sits in front of cards when tucked/fanned) -->
+                <img src="assets/envelope/envelope-open-pocket.png" alt="" class="env-img-open-pocket" aria-hidden="true" />
+
+              </div> <!-- End of env-layer-open -->
+
+            </div> <!-- End of striped-envelope-box -->
+
+            <!-- Action Controls Bar (Single centered Hujani Lily button) -->
+            <div class="v-envelope-action-bar">
+              <button id="btn-shower-lilies" class="shower-lily-btn" type="button">
+                🌸 Hujani Bunga Lily!
+              </button>
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Bottom Slide Prev / Next Controls (Thumb-friendly HP bar) -->
+      <footer class="bottom-slide-nav">
+        <button id="btn-prev-slide" class="nav-arrow-btn nav-prev-compact" type="button" aria-label="Slide sebelumnya">
+          <svg class="nav-arrow-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div id="slide-counter-pill" class="slide-counter-pill is-hidden" style="display:none;" aria-hidden="true"></div>
+        <button id="btn-next-slide" class="nav-arrow-btn nav-arrow-primary" type="button">
+          <span id="next-slide-label">Next</span>
+          <svg class="nav-arrow-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </footer>
+    </section>
+  </main>
+  </div>
+
+  <!-- =======================================================================
+       LIGHTBOX MODAL FOR VIEWING POLAROID PHOTOS FULLSCREEN
+       ======================================================================= -->
+  <div id="photo-lightbox" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <div class="lightbox-polaroid">
+      <button id="btn-close-lightbox" class="modal-close-btn" type="button" aria-label="Tutup">✕</button>
+      <img id="lightbox-img" src="" alt="Kenangan bersama" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 1: SURAT CINTA LENGKAP DENGAN TRANSPARENT BACKDROP & PADDING 16PX
+       ======================================================================= -->
+  <div id="letter-focus-modal" class="stage-focus-modal is-hidden" role="dialog" aria-modal="true" aria-label="Surat Cinta">
+    <div class="letter-modal-container">
+      <button id="btn-close-letter-modal" class="modal-close-round" type="button" aria-label="Tutup surat">✕</button>
+      <div class="letter-modal-card">
+        <div class="letter-modal-doodle-border" aria-hidden="true"></div>
+        <div class="letter-modal-content">
+          <!-- Top row: To / From & Mini Stamp -->
+          <div class="v-letter-top-row">
+            <div class="v-letter-meta">
+              <div class="v-meta-item">
+                <span class="v-meta-lbl">To:</span>
+                <span class="v-meta-val" id="modal-ll-to-name">Alyssa</span>
+              </div>
+              <div class="v-meta-item">
+                <span class="v-meta-lbl">From:</span>
+                <span class="v-meta-val" id="modal-ll-from-name">Pacarmu</span>
+              </div>
+            </div>
+            <!-- Mini Postage Stamp -->
+            <div class="v-mini-stamp">
+              <div class="v-stamp-perforation">
+                <img id="modal-ll-stamp-img" src="assets/photos/couple-2.png" alt="Mini Stamp" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Salutation -->
+          <h3 class="modal-letter-salutation" id="modal-ll-salutation-text">My Love, Alyssa ♡</h3>
+
+          <!-- Message Body Paragraphs -->
+          <div class="modal-letter-body" id="modal-wish-paragraphs">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Signoff & Postmark Seal -->
+          <div class="letter-modal-bottom-row">
+            <div class="v-sign-block">
+              <span id="modal-wish-closing" class="v-closing-text">Peluk hangat &amp; penuh cinta,</span>
+              <strong id="modal-wish-sender" class="v-sender-text">—your boy, Pacarmu Tersayang</strong>
+            </div>
+            <div class="v-card-love-seal modal-love-seal" aria-hidden="true" title="Made with love">
+              <svg class="love-seal-svg" viewBox="0 0 36 36" width="38" height="38" fill="none">
+                <circle cx="18" cy="18" r="16.5" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="3.5 2" fill="#fff5f8" />
+                <path d="M18 25.5s-7.5-4.6-7.5-9.2c0-2.5 1.9-4.3 4.2-4.3 1.8 0 3.1 1.1 3.3 1.9.2-.8 1.5-1.9 3.3-1.9 2.3 0 4.2 1.8 4.2 4.3 0 4.6-7.5 9.2-7.5 9.2z" fill="#ec4899" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: ALBUM POLAROID KENANGAN BERSAMA DENGAN 3D OVERLAPPING STACK
+       ======================================================================= -->
+  <div id="polaroid-gallery-modal" class="stage-focus-modal is-hidden" role="dialog" aria-modal="true" aria-label="Album Polaroid Kenangan Kita">
+    <div class="polaroid-modal-container polaroid-stack-modal-container">
+      <button id="btn-close-polaroid-modal" class="modal-close-round" type="button" aria-label="Tutup polaroid">✕</button>
+
+      <!-- 3D Overlapping Stage Frame -->
+      <div class="polaroid-stack-stage" id="polaroid-stack-stage">
+        <div class="polaroid-stack-frame">
+          <!-- Surrounding floating stickers like Slide 4 -->
+          <img src="assets/stickers/lily-stems.png" alt="" class="sticker p-stage-decor-bl" />
+          <img src="assets/stickers/butterflies.png" alt="" class="sticker p-stage-decor-tr" />
+
+          <!-- Overlapping Polaroid Deck Container -->
+          <div id="polaroid-cards-deck" class="polaroid-popup-deck">
+            <!-- Populated dynamically as an overlapping click-to-next Polaroid stack -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: SURPRISE "BELUM SELESAI" COUNTDOWN & VIDEO REVEAL
+       ======================================================================= -->
+  <div id="surprise-video-modal" class="stage-focus-modal is-hidden" role="dialog" aria-modal="true" aria-label="Kejutan Terakhir">
+    <div class="surprise-modal-container">
+      <button id="btn-close-surprise-modal" class="modal-close-round" type="button" aria-label="Tutup kejutan">✕</button>
+      <div class="surprise-modal-card">
+        <div class="surprise-doodle-border" aria-hidden="true"></div>
+
+        <!-- Phase 1: Teaser & 3-second Countdown -->
+        <div id="surprise-countdown-view" class="surprise-view surprise-countdown-view">
+          <span class="surprise-pill">WAIT A SECOND...</span>
+          <h3 class="surprise-title">Eits, belum selesai! 💖</h3>
+          <p class="surprise-subtitle">Masih ada satu kejutan terakhir spesial buat kamu...</p>
+          <div class="surprise-countdown-ring" aria-live="polite">
+            <span id="surprise-countdown-num" class="surprise-countdown-num">3</span>
+          </div>
+          <p class="surprise-hint">Siap-siap yaa ✨</p>
+        </div>
+
+        <!-- Phase 2: Fullscreen Video Reveal (no ornaments) -->
+        <div id="surprise-video-view" class="surprise-view surprise-video-view is-hidden">
+          <video id="surprise-video-player" src="/assets/video/surprise.mp4" playsinline preload="auto"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-pill" class="toast-pill is-hidden" role="status"></div>
+
+  <!-- Native HTML5 Audio Element for 100% Mobile (iOS/Android) Compatibility -->
+  <audio id="bgm-audio" src="assets/music/bgm.mp3" preload="auto" loop playsinline></audio>
+
+  <!-- Fallback YouTube Host (if localAudioFile is emptied in config.js) -->
+  <div id="yt-bgm-host" class="yt-bgm-host" aria-hidden="true">
+    <div id="yt-bgm-player"></div>
+  </div>
+
+  <script src="/js/book.js?v=20261223-6"></script>
+</body>
+</html>

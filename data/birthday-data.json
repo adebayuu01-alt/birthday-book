@@ -1,0 +1,64 @@
+{
+  "general": {
+    "musicUrl": "/assets/music/bgm.mp3",
+    "coverPhoto": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034047246-cover-1798034047234.png",
+    "musicTitle": "Soft Acoustic Romance - Warm Birthday BGM",
+    "initialVolume": 0.1,
+    "girlfriendName": "Cacaaaa",
+    "girlfriendNickname": "Sayangg Eda"
+  },
+  "slide1": {
+    "age": 24,
+    "photo": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034047246-cover-1798034047234.png",
+    "birthdate": "2026-12-25"
+  },
+  "slide2": {
+    "letterTo": "Cacaaaaa",
+    "letterSign": "Edaaa😎",
+    "stampPhoto": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034144572-upload-1797133319433-80196.png",
+    "letterTitle": "Sayangkuu, adik Cacaaa",
+    "couplePhotos": [
+      {
+        "id": "cp1",
+        "sub": "percintaan dino uculll💖",
+        "url": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034145227-upload-1797134507919-323941.png",
+        "caption": "Dinooooo"
+      },
+      {
+        "id": "cp2",
+        "sub": "nongkronggg di sby",
+        "url": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034145784-upload-1797134630043-241703.png",
+        "caption": "Surabaya date pt.2"
+      },
+      {
+        "id": "cp3",
+        "sub": "momennn adopsi anakk baru",
+        "url": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034146862-upload-1797134676966-54646.png",
+        "caption": "MINISO Dateeee💖"
+      },
+      {
+        "id": "cp-1797134734602",
+        "sub": "lucuu meskipun mataku jadi putih 😭",
+        "url": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798034148093-upload-1797134734523-108758.png",
+        "caption": "Our First Photobooth 💖💖💖💖"
+      },
+      {
+        "id": "cp-1798033807247",
+        "sub": "💖💖💖💖",
+        "url": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798033806245-couple-1798033806217.png",
+        "caption": "Cutieee Photo"
+      },
+      {
+        "id": "cp-1798033839767",
+        "sub": "🫂🫂🫂",
+        "url": "https://yppsfxdlhmynytlxwzxw.supabase.co/storage/v1/object/public/birthday-media/uploads/1798033838988-couple-1798033838979.png",
+        "caption": "A Little Hug"
+      }
+    ],
+    "letterSender": "Sayangnyaa Eda",
+    "letterClosing": "Peluk hangat",
+    "letterContent": "Selamat ulang tahun ya sayangkuuuu💖\n\nSemoga diumur yang ke 24 ini, sayang semakinn sholehah, semakin pinter, semakin cantikkk sama semakin sayang eda yaaa hehehe. Semoga selalu diberikan keberkahan, kelancaran rezeki, dan segala kebaikan dalam setiap langkah ya sayanggg. Dan semoga diberi pelangi setelah badai yang telah berlalu ini ya sayangkuuuu. aamiin 💖✨",
+    "letterSalutation": "Sayangkuu, adik Cacaaa"
+  },
+  "adminPin": "1234"
+}
